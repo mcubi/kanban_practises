@@ -15,6 +15,7 @@ Permite añadir, mover y borrar tareas con prioridad, manteniendo la persistenci
 - Mover tareas entre columnas
 - Borrar tareas
 - Persistencia de tareas usando **localStorage**
+- Autenticación OAuth (Sin un panel fijo de google, a tener en cuenta)
 
 ---
 
@@ -29,6 +30,7 @@ Permite añadir, mover y borrar tareas con prioridad, manteniendo la persistenci
 - CSS Modules
 - Custom Hook (`useForm`)
 - Vite
+- jwt-decode
 
 ---
 
