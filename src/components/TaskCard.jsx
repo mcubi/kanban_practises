@@ -5,59 +5,36 @@ import styles from "./TaskCard.module.css";
 const TaskCard = ({ task }) => {
   const { deleteTask, moveTask } = useTasks();
 
+  const handleMoveLeft = () => {
+    if (task.status === "progress") moveTask(task.id, "todo");
+    if (task.status === "done") moveTask(task.id, "progress");
+  };
+
+  const handleMoveRight = () => {
+    if (task.status === "todo") moveTask(task.id, "progress");
+    if (task.status === "progress") moveTask(task.id, "done");
+  };
+
   const priorityClass =
     task.priority === "Alta"
-      ? styles.cardHigh
+      ? styles.high
       : task.priority === "Media"
-        ? styles.cardMedium
-        : styles.cardLow;
+        ? styles.medium
+        : styles.low;
 
   return (
     <div className={`${styles.card} ${priorityClass}`}>
       <h3>{task.title}</h3>
       <p>{task.description}</p>
-      <p>
-        <strong>Prioridad:</strong> {task.priority}
-      </p>
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginTop: "10px",
-        }}
-      >
-        <button
-          className={`${styles.button} ${styles.delete}`}
-          onClick={() => deleteTask(task.id)}
-        >
-          🗑 Borrar
+      <p className={styles.author}>Autor: {task.author}</p>
+      <div className={styles.actions}>
+        <button onClick={handleMoveLeft} disabled={task.status === "todo"}>
+          ⬅
         </button>
-        <div>
-          {task.status !== "todo" && (
-            <button
-              className={`${styles.button} ${styles.move}`}
-              onClick={() =>
-                moveTask(
-                  task.id,
-                  task.status === "progress" ? "todo" : "progress",
-                )
-              }
-            >
-              ⬅
-            </button>
-          )}
-          {task.status !== "done" && (
-            <button
-              className={`${styles.button} ${styles.move}`}
-              onClick={() =>
-                moveTask(task.id, task.status === "todo" ? "progress" : "done")
-              }
-            >
-              ➡
-            </button>
-          )}
-        </div>
+        <button onClick={handleMoveRight} disabled={task.status === "done"}>
+          ➡
+        </button>
+        <button onClick={() => deleteTask(task.id)}>🗑</button>
       </div>
     </div>
   );

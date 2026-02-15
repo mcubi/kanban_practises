@@ -1,40 +1,61 @@
 .card {
-  border-radius: 5px;
-  padding: 10px;
-  margin-bottom: 10px;
   background-color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.cardHigh {
-  border: 2px solid red;
+.high {
+  border-left: 4px solid #e11d48;
 }
-.cardMedium {
-  border: 2px solid orange;
+.medium {
+  border-left: 4px solid #f59e0b;
 }
-.cardLow {
-  border: 2px solid green;
+.low {
+  border-left: 4px solid #10b981;
 }
 
-.button {
-  padding: 4px 8px;
-  margin-right: 5px;
-  border-radius: 5px;
+h3 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  color: #111827;
+}
+p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: #374151;
+}
+.author {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions button {
+  background-color: #3b82f6;
+  color: #fff;
   border: none;
+  border-radius: 4px;
+  padding: 4px 6px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
 }
 
-.delete {
-  background-color: #f44336;
-  color: #fff;
-}
-.move {
-  background-color: #2196f3;
-  color: #fff;
-  margin-right: 3px;
+.actions button:hover {
+  background-color: #2563eb;
 }
 
-.button:hover {
-  opacity: 0.8;
+.actions button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
 }

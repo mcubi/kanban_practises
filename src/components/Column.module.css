@@ -1,17 +1,32 @@
-.columnContainer {
-  flex: 1;
-  min-width: 250px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: #f4f4f4;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.column {
+  flex: 0 0 300px;
+  background-color: #e0e7ff;
+  padding: 15px;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  max-height: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.columnTitle {
+.column h2 {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.column::-webkit-scrollbar {
+  width: 6px;
+}
+
+.column::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.column::-webkit-scrollbar-track {
+  background-color: transparent;
 }
