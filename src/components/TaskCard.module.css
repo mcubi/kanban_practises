@@ -1,0 +1,40 @@
+.card {
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.cardHigh {
+  border: 2px solid red;
+}
+.cardMedium {
+  border: 2px solid orange;
+}
+.cardLow {
+  border: 2px solid green;
+}
+
+.button {
+  padding: 4px 8px;
+  margin-right: 5px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete {
+  background-color: #f44336;
+  color: #fff;
+}
+.move {
+  background-color: #2196f3;
+  color: #fff;
+  margin-right: 3px;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
